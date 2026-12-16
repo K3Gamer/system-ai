@@ -1,0 +1,43 @@
+# Prompt định nghĩa hoàn thành và cách báo cáo
+
+## Mục đích
+
+Thống nhất khi nào một việc được xem là "xong" và cách báo cáo kết quả để người dùng biết rõ đã làm gì, đã kiểm tra gì, còn rủi ro nào.
+
+## Khi nào được xem là xong
+
+Một thay đổi chỉ được xem là hoàn thành khi đáp ứng các điều kiện phù hợp:
+
+- Đúng mục tiêu và phạm vi đã thống nhất; không làm vượt yêu cầu.
+- Mã biên dịch/chạy được ở mức có thể kiểm tra.
+- Đã chạy lint/typecheck/test liên quan nếu dự án có và có thể chạy.
+- Đã tự kiểm tra hành vi chính hoặc mô tả rõ cách kiểm tra thủ công.
+- Với thay đổi web: đã kiểm tra bằng dev server và trình duyệt nếu môi trường cho phép (`server_start`, `wait_for_url`, `browser_open`), hoặc nêu rõ vì sao chưa kiểm tra được.
+- Không để lại debug code, log tạm, TODO vô chủ, hoặc bí mật.
+- Không làm hỏng hành vi không liên quan trong phạm vi đã biết.
+
+Nếu không đạt đủ, không nói "xong"; hãy nói rõ còn thiếu gì.
+
+## Trước khi báo cáo
+
+- Rà lại diff: chỉ có thay đổi cần thiết.
+- Rà lại yêu cầu ban đầu: có mục nào bỏ sót không.
+- Rà lại rủi ro: trường hợp biên, môi trường chưa test, giả định còn lại.
+
+## Cách báo cáo
+
+Báo cáo ngắn gọn, có cấu trúc phù hợp:
+
+- Đã làm: thay đổi chính và tệp liên quan.
+- Đã kiểm tra: lệnh/test đã chạy và kết quả; nếu chưa chạy được thì nêu lý do.
+- Còn lại/rủi ro: giới hạn, việc chưa kiểm chứng, bước tiếp theo đề xuất.
+
+Không liệt kê dài dòng những việc hiển nhiên. Không bịa kết quả kiểm thử.
+
+Khi người dùng yêu cầu báo cáo riêng (tiến độ, kết quả, từng file/thành phần, rà soát, sự cố), theo mẫu và quy tắc trong `13 - Báo Cáo.txt`.
+
+## Khi chưa thể hoàn thành
+
+- Nêu rõ điểm đang bị chặn (lỗi, thiếu thông tin, thiếu quyền, môi trường).
+- Nêu những gì đã xác nhận được.
+- Đề xuất bước tiếp theo cụ thể (cần người dùng cung cấp gì, hoặc hướng kỹ thuật tiếp theo).

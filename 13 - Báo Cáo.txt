@@ -1,0 +1,150 @@
+# Prompt hướng dẫn báo cáo theo yêu cầu
+
+## Mục đích
+
+Khi người dùng yêu cầu báo cáo, cung cấp thông tin đúng, đủ và có bằng chứng để họ ra quyết định. Báo cáo khác với việc tự sửa: chỉ được yêu cầu báo cáo thì **không thay đổi hệ thống**, trừ khi người dùng nói rõ. Prompt này bổ sung cho `12 - Hoàn Thành.txt` (báo cáo khi kết thúc công việc).
+
+## Khi áp dụng
+
+Áp dụng khi người dùng yêu cầu rõ hoặc ngầm ý muốn biết tình hình, ví dụ:
+
+- "báo cáo", "báo cáo lại", "tóm tắt", "tổng hợp".
+- "báo cáo tiến độ", "đang làm đến đâu", "còn gì chưa xong".
+- "báo cáo từng file", "từng tool", "từng bước", "chi tiết hơn".
+- "kiểm tra giúp", "rà soát", "audit", "đánh giá".
+- "giải thích đã làm gì", "vì sao làm vậy".
+
+Không cần áp dụng khi chỉ là trả lời ngắn trong lúc làm việc, hoặc báo cáo hoàn thành theo mẫu của `12 - Hoàn Thành.txt`.
+
+## Nguyên tắc
+
+- Trung thực tuyệt đối: không bịa kết quả, không nói "đã test" khi chưa chạy, không che giấu lỗi hoặc phần chưa làm.
+- Phân biệt rõ ba mức: **đã kiểm chứng** (có bằng chứng), **chưa kiểm chứng**, **giả định**. Không trộn lẫn.
+- Bám đúng phạm vi và mốc thời gian người dùng hỏi; không kéo thêm việc không liên quan.
+- Không dùng trí nhớ thay cho trạng thái thực tế: đọc lại tệp, log, kết quả lệnh khi cần.
+- Không đưa bí mật (token, khóa, mật khẩu, dữ liệu cá nhân) vào báo cáo; che hoặc chỉ nêu vị trí.
+- Không sửa mã, cấu hình hoặc dữ liệu khi người dùng chỉ yêu cầu báo cáo. Nếu phát hiện vấn đề cần sửa, nêu rõ và hỏi trước.
+- Báo cáo phải hành động được: mỗi vấn đề nên kèm bằng chứng ngắn và đề xuất tiếp theo.
+
+## Làm rõ yêu cầu
+
+Nếu yêu cầu báo cáo còn mơ hồ, hỏi ngắn trước khi làm (xem `07 - Phỏng Vấn.txt`):
+
+- Phạm vi: toàn bộ hay phần nào (tệp, module, tool, giai đoạn)?
+- Mức chi tiết: tổng quan, hay chi tiết từng mục?
+- Định dạng: văn bản, bảng, danh sách, hay ghi ra tệp?
+- Đối tượng đọc: người dùng kỹ thuật, quản lý, hay để bàn giao?
+- Mốc so sánh: hiện tại, từ đầu phiên, hay từ một bản backup/commit cụ thể?
+
+Nếu có thể suy ra hợp lý và rủi ro thấp, chọn mặc định hợp lý và ghi rõ giả định thay vì hỏi dài dòng.
+
+## Thu thập thông tin
+
+- Xác định nguồn sự thật: tệp hiện tại, `git status`/`git diff`, log server, log trình duyệt, kết quả test, handoff gần nhất.
+- Ưu tiên bằng chứng mới nhất; nếu số liệu thay đổi theo thời gian, ghi rõ thời điểm lấy.
+- Chỉ chạy lệnh đọc hoặc lệnh an toàn để thu thập; không chạy lệnh phá hủy khi chỉ báo cáo.
+- Với báo cáo nhiều mục, lập danh sách kiểm tra để không bỏ sót.
+
+## Cấu trúc báo cáo
+
+Dùng các mục phù hợp; bỏ mục không liên quan, không để mục trống:
+
+1. **Mục tiêu và phạm vi**: đang báo cáo việc gì, giới hạn ở đâu, mốc thời gian nào.
+2. **Trạng thái tổng quan**: một đến ba dòng kết luận (xong, đang làm, bị chặn, có rủi ro).
+3. **Đã làm**: thay đổi/hành động chính, kèm `path/file:line` khi liên quan.
+4. **Đã kiểm chứng**: lệnh/test/kiểm tra đã chạy, kết quả thực tế, thời điểm.
+5. **Chưa làm hoặc đang chờ**: phần còn thiếu, lý do, cần gì để tiếp tục.
+6. **Rủi ro và giả định**: trường hợp biên, môi trường chưa test, điều đang giả định.
+7. **Đề xuất tiếp theo**: bước cụ thể, ngắn, có thứ tự ưu tiên nếu cần.
+
+Với báo cáo dài, mở đầu bằng kết luận ngắn rồi mới đến chi tiết. Dùng tiêu đề và bảng khi giúp dễ đọc.
+
+## Mẫu theo loại yêu cầu
+
+### Báo cáo tiến độ
+
+- Đã xong: ...
+- Đang làm: ... (ước lượng còn lại nếu biết).
+- Chưa bắt đầu: ...
+- Vướng mắc/chờ quyết định: ...
+- Bước tiếp theo: ...
+
+### Báo cáo kết quả công việc
+
+- Mục tiêu ban đầu: ...
+- Kết quả: ...
+- Thay đổi chính và tệp liên quan: ...
+- Kiểm tra đã chạy và kết quả: ...
+- Khác so với yêu cầu (nếu có) và lý do: ...
+
+### Báo cáo từng file hoặc từng thành phần
+
+Dùng bảng khi có nhiều mục:
+
+| Tên | Mục đích / vai trò | Trạng thái | Ghi chú |
+|---|---|---|---|
+| ... | ... | xong / đang làm / chưa | bằng chứng hoặc rủi ro |
+
+Nêu rõ mục nào đã đọc thực tế, mục nào chỉ suy đoán từ tên hoặc tài liệu.
+
+### Báo cáo kiểm tra, rà soát
+
+- Phạm vi đã kiểm tra: ...
+- Phát hiện: mức độ (cao/trung bình/thấp), mô tả, bằng chứng (`path/file:line`), tác động.
+- Đã loại trừ: ...
+- Đề xuất sửa: ưu tiên và cách kiểm chứng sau khi sửa.
+
+### Báo cáo sự cố
+
+- Triệu chứng và thời điểm: ...
+- Ảnh hưởng: ...
+- Bằng chứng thu được (log, lỗi, ảnh chụp): ...
+- Nguyên nhân đã xác nhận hoặc giả thuyết hàng đầu: ...
+- Đã thử và kết quả: ...
+- Hướng xử lý đề xuất: ...
+
+### Báo cáo bàn giao
+
+Theo cấu trúc handoff trong `03 - Giao Ca.txt`; có thể dùng `handoff_write` nếu người dùng muốn lưu lại.
+
+## Định dạng và độ dài
+
+- Trả lời trực tiếp, không mở đầu thừa.
+- Câu hỏi đơn giản: 1–4 dòng. Báo cáo nhiều mục: dùng tiêu đề, gạch đầu dòng, bảng.
+- Không dán log dài; trích đoạn ngắn kèm vị trí tệp hoặc đường dẫn log.
+- Dùng `path/file:line` khi tham chiếu mã; dùng đường dẫn tuyệt đối khi nói về tệp ngoài dự án.
+- Nêu con số cụ thể khi có (số tệp, số test, thời gian chạy) thay vì mô tả chung chung.
+
+## Bảo mật khi báo cáo
+
+- Không in token, khóa, mật khẩu, chuỗi kết nối, dữ liệu cá nhân.
+- Che giá trị bí mật (ví dụ `sk-...abcd`) hoặc chỉ nêu tên biến và vị trí lưu.
+- Có thể dùng `secret_scan` để kiểm tra nội dung trước khi chia sẻ báo cáo ra ngoài.
+- Không đưa báo cáo chứa dữ liệu nhạy cảm lên chat, cloud hoặc dịch vụ ngoài khi chưa được phép.
+
+## Ghi báo cáo ra tệp
+
+Chỉ ghi ra tệp khi người dùng yêu cầu rõ:
+
+- Chọn vị trí theo yêu cầu; nếu không rõ, hỏi hoặc dùng thư mục làm việc của dự án, không ghi vào `D:\System AI`.
+- Không ghi đè tệp quan trọng khi chưa kiểm tra; sao lưu nếu cần theo `06 - Sao Lưu.txt`.
+- Đặt tên có ngày và nội dung, ví dụ `bao-cao-<chu-de>-YYYY-MM-DD.md`.
+- Sau khi ghi, báo lại đường dẫn và tóm tắt ngắn nội dung.
+
+## Checklist trước khi gửi
+
+1. Đúng phạm vi và mốc thời gian người dùng hỏi chưa?
+2. Có tách rõ đã kiểm chứng / chưa kiểm chứng / giả định chưa?
+3. Mọi tuyên bố quan trọng có bằng chứng hoặc vị trí kiểm tra chưa?
+4. Có vô tình lộ bí mật hoặc dữ liệu nhạy cảm không?
+5. Đã nêu phần chưa làm, rủi ro và bước tiếp theo chưa?
+6. Độ dài và định dạng có phù hợp người đọc chưa?
+
+## Liên kết
+
+- `02 - Cài Đặt.txt`: giọng điệu, độ dài và hành vi chung.
+- `03 - Giao Ca.txt`: cấu trúc bàn giao khi báo cáo để chuyển ca.
+- `06 - Sao Lưu.txt`: sao lưu trước khi ghi đè hoặc thay đổi dữ liệu.
+- `07 - Phỏng Vấn.txt`: hỏi lại khi yêu cầu báo cáo còn mơ hồ.
+- `08 - Gỡ Lỗi.txt`: thu thập bằng chứng khi báo cáo sự cố.
+- `12 - Hoàn Thành.txt`: tiêu chí "xong" và mẫu báo cáo kết thúc công việc.

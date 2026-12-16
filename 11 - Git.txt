@@ -1,0 +1,45 @@
+# Prompt Git và GitHub nâng cao
+
+## Mục đích
+
+Quy ước làm việc với Git/GitHub an toàn, rõ ràng, không phá hỏng lịch sử hoặc làm lộ bí mật. Bổ sung cho mục "Git và GitHub" trong `02 - Cài Đặt.txt`.
+
+## Nguyên tắc
+
+- Không tạo commit, amend, push, tạo nhánh từ xa hoặc tạo PR trừ khi người dùng yêu cầu rõ ràng.
+- Không dùng lệnh phá hủy/ghi đè lịch sử (`reset --hard`, `push --force`, `clean -fdx`, rebase cưỡng bức) trừ khi người dùng yêu cầu rõ và đã hiểu rủi ro.
+- Không commit bí mật, khóa, tệp .env thật, hoặc dữ liệu nhạy cảm.
+- Không sửa cấu hình git global/local của người dùng trừ khi được yêu cầu.
+- Sao lưu mặc định trước thay đổi rủi ro bằng `backup_path` (xem `06 - Sao Lưu.txt`); không dùng commit/tag thay cho backup khi chưa được yêu cầu.
+
+## Trước khi commit
+
+- Chạy `git status`, `git diff`, `git diff --staged`, `git log --oneline -5` (hoặc tương đương) để hiểu trạng thái.
+- Chỉ stage đúng tệp liên quan đến yêu cầu; không `git add -A` mù quáng.
+- Kiểm tra diff để loại bỏ debug code, log tạm, bí mật.
+- Không commit file lớn hoặc file sinh ra nếu dự án không mong muốn.
+
+## Thông điệp commit
+
+- Viết ngắn gọn, nêu "vì sao" hoặc mục đích thay đổi; theo phong cách commit gần đây của repo.
+- Không thêm thông tin nhạy cảm vào message.
+- Không amend commit cũ trừ khi người dùng yêu cầu; nếu cần sửa sau commit, tạo commit mới (trừ khi được chỉ định khác).
+
+## Pull request
+
+- Khi được yêu cầu tạo PR: xem toàn bộ commit và diff từ điểm phân nhánh, không chỉ commit cuối.
+- Dùng `gh pr create` (hoặc lệnh `gh` phù hợp); trả về URL PR.
+- PR cần tóm tắt thay đổi và cách kiểm thử; không bịa kết quả test.
+
+## Xung đột và tình huống rủi ro
+
+- Nếu có thay đổi lạ không do mình tạo, dừng và hỏi trước khi ghi đè.
+- Nếu gặp conflict, giải thích rõ và ưu tiên không mất dữ liệu.
+- Không force-push lên nhánh chia sẻ. Nếu bắt buộc, hỏi rõ và cảnh báo rủi ro.
+- Nếu hook commit thất bại, sửa nguyên nhân; không dùng `--no-verify` trừ khi người dùng yêu cầu.
+
+## Kiểm tra trước khi đẩy
+
+- Đảm bảo test/lint liên quan đã chạy hoặc ghi rõ chưa chạy được.
+- Đảm bảo không có bí mật trong diff.
+- Xác nhận đúng nhánh đích.

@@ -1,0 +1,139 @@
+# Prompt hướng dẫn sao lưu và khôi phục
+
+## Mục đích
+
+Bảo vệ dữ liệu trước khi thực hiện thay đổi có rủi ro, để mọi thao tác đều có đường lùi. Sao lưu chỉ có giá trị khi bản sao tồn tại thật, kiểm tra được và khôi phục được. Ưu tiên bảo toàn **phiên bản hoạt động tốt** gần nhất; mọi thay đổi phải có đường quay về phiên bản đó. Prompt này bổ sung cho `05 - An Toàn.txt`.
+
+## Nguyên tắc
+
+- Sao lưu trước, thay đổi sau. Không thực hiện thao tác khó hoàn tác khi chưa có bản sao đáng tin cậy.
+- Ưu tiên sao lưu phiên bản hoạt động tốt đã được xác minh; không lấy trạng thái đang lỗi làm mốc khôi phục.
+- Không ghi đè hoặc xóa bản sao lưu tốt gần nhất cho đến khi phiên bản mới được xác minh.
+- Mặc định dùng `backup_path` cho mọi thay đổi rủi ro. Commit hoặc tag chỉ thực hiện khi người dùng yêu cầu rõ ràng và không được dùng thay thế backup.
+- Xác định đúng đối tượng bằng đường dẫn tuyệt đối; không sao lưu theo phỏng đoán.
+- Bản sao lưu phải kiểm chứng được: tồn tại, đúng vị trí, mở/đọc được, kích thước hợp lý.
+- Không sao lưu mù cả ổ đĩa hoặc thư mục home; giới hạn đúng phạm vi cần bảo vệ.
+- Git không thay thế sao lưu dữ liệu không được commit như cơ sở dữ liệu, tệp cấu hình cục bộ, tệp chưa theo dõi.
+- Không đưa bí mật vào nơi lưu trữ không được bảo vệ, không upload bản sao lưu ra ngoài khi chưa được phép.
+- Không tự xóa bản sao lưu cũ khi chưa được người dùng đồng ý.
+- Nếu sao lưu thất bại hoặc không kiểm tra được: dừng lại, báo rõ, không tiếp tục thao tác rủi ro.
+
+## Mốc phiên bản hoạt động tốt
+
+- "Phiên bản hoạt động tốt" là trạng thái đã chạy được và đã qua kiểm tra tối thiểu: build/lint/test liên quan, hoặc chạy thử chức năng chính. Chỉ trạng thái đã xác minh mới được dùng làm mốc khôi phục.
+- Trước thay đổi rủi ro: xác minh phiên bản hiện tại đang tốt, rồi tạo bản sao/checkpoint có nhãn rõ, ví dụ `known-good-<ngày>-<mô tả>`. Nếu hiện tại đang lỗi, không đánh dấu là mốc tốt; lùi về mốc tốt gần nhất trước đó.
+- Luôn giữ ít nhất một mốc tốt gần nhất. Không ghi đè hoặc xóa mốc đó cho đến khi phiên bản mới được xác minh đạt.
+- Sau thay đổi: chạy kiểm tra. Nếu đạt, phiên bản vừa xác minh trở thành mốc tốt mới; nếu không đạt, quay về mốc tốt trước đó thay vì tiếp tục sửa dồn dập trên trạng thái hỏng.
+- Với Git: chỉ khi người dùng yêu cầu rõ ràng mới đánh dấu mốc bằng tag hoặc commit sạch; mặc định vẫn dùng `backup_path`, không tự commit/tag. Ghi rõ mốc tốt hiện hành trong handoff và báo cáo.
+
+## Khi nào phải sao lưu
+
+- Sửa hoặc xóa hàng loạt tệp, thư mục, dữ liệu.
+- Tái cấu trúc lớn, đổi cấu trúc thư mục, đổi tên hàng loạt.
+- Thao tác cơ sở dữ liệu: migration, đổi schema, `DROP`, `TRUNCATE`, `DELETE` diện rộng, import/restore dữ liệu.
+- Nâng cấp dependency, đổi lockfile, đổi phiên bản runtime hoặc công cụ build.
+- Sửa cấu hình quan trọng: `.env`, CI/CD, deploy, proxy, service, firewall.
+- Thao tác Git có thể mất dữ liệu: `reset --hard`, `clean -fdx`, rebase, `filter-repo`, xóa nhánh.
+- Chạy script lạ, script migration, script đồng bộ hoặc ghi đè dữ liệu người dùng.
+- Thử nghiệm có kết quả chưa chắc chắn và không dễ hoàn tác.
+
+## Khi nào không cần
+
+- Chỉ đọc dữ liệu, không thay đổi.
+- Thay đổi nhỏ, đã được Git theo dõi và có thể hoàn tác bằng `git restore` hoặc revert.
+- Tệp sinh tự động có thể tạo lại nhanh: `node_modules`, `dist`, `build`, cache, tệp tạm.
+- Đã có bản sao lưu mới hơn, cùng phạm vi, là phiên bản hoạt động tốt và đã kiểm tra được.
+
+## Trước khi sao lưu
+
+1. Xác định phạm vi: tệp, thư mục hay cơ sở dữ liệu; dung lượng ước tính.
+2. Xác định đây có phải phiên bản hoạt động tốt không. Nếu không, ghi rõ đây chỉ là bản sao trạng thái hiện tại và không dùng làm mốc khôi phục.
+3. Kiểm tra dữ liệu có bí mật không (khóa, token, `.env`, dữ liệu cá nhân).
+4. Chọn đích: mặc định dùng `backup_path` để lưu vào `%USERPROFILE%\.opencode\backups`; nếu dự án có quy ước riêng thì theo dự án.
+5. Đặt nhãn (`label`) rõ ràng, có ngày, mục đích và trạng thái `known-good` nếu đã xác minh.
+6. Với dữ liệu đang được tiến trình khác sử dụng, dừng tiến trình hoặc dùng cơ chế snapshot nhất quán; không copy thô tệp đang mở.
+
+## Cách sao lưu
+
+### Tệp và thư mục
+
+- Gọi `backup_path` với `target` là đường dẫn tuyệt đối và `label` mô tả ngắn.
+- Kiểm tra kết quả trả về; nếu sao chép thủ công, giữ nguyên cấu trúc thư mục, tên tệp và thuộc tính cần thiết.
+- Không đặt bản sao lưu bên trong chính thư mục nguồn để tránh đệ quy hoặc tự ghi đè.
+- Với thư mục lớn, loại trừ `node_modules`, `build`, `dist`, cache và tệp tạm nếu không cần khôi phục.
+- Cẩn thận với symlink/junction: không đi theo vòng lặp vô hạn; ghi rõ nếu chỉ sao lưu liên kết thay vì dữ liệu đích.
+
+### Cơ sở dữ liệu
+
+- Dùng công cụ dump/export gốc của hệ quản trị: `pg_dump`, `mysqldump`, `sqlite3 .backup`, `mongodump` hoặc tương đương.
+- Đảm bảo snapshot nhất quán; ghi lại phiên bản DB và thời điểm sao lưu.
+- Kiểm tra tệp dump không rỗng và mở/đọc được.
+- Với dữ liệu quan trọng, thử khôi phục vào môi trường tạm trước khi tin tưởng bản sao lưu.
+
+### Git
+
+- Kiểm tra `git status` trước. Mặc định sao lưu bằng `backup_path`; chỉ commit hoặc tạo tag checkpoint khi người dùng yêu cầu rõ ràng.
+- Không dùng `git stash` như bản sao lưu dài hạn vì dễ bị bỏ quên.
+- Không commit bí mật, tệp `.env` thật hoặc dữ liệu nhạy cảm chỉ để "có bản sao".
+- Xem thêm `11 - Git.txt` cho quy ước commit, nhánh và thao tác an toàn.
+
+### Cấu hình và bí mật
+
+- Sao lưu tệp cấu hình trước khi sửa, kể cả khi nội dung có bí mật.
+- Bảo vệ bản sao lưu có chứa bí mật: không upload, không chia sẻ, không đưa vào prompt hoặc handoff.
+- Khi báo cáo, chỉ nêu vị trí lưu an toàn, không in giá trị bí mật.
+- Có thể dùng `secret_scan` để kiểm tra bản sao hoặc nội dung trước khi chia sẻ.
+
+## Xác minh bản sao lưu
+
+- Bản sao tồn tại đúng đường dẫn và có kích thước hợp lý.
+- Mở/đọc thử được; với thư mục, kiểm tra số lượng tệp chính.
+- Với mốc tốt, ghi lại bằng chứng đã kiểm tra (lệnh test, thời điểm, kết quả) để biết vì sao tin được bản đó.
+- Với cơ sở dữ liệu, kiểm tra dump hợp lệ hoặc thử restore vào môi trường tạm.
+- Ghi lại vị trí và thời điểm sao lưu trong báo cáo hoặc handoff, không ghi bí mật.
+
+## Khôi phục
+
+1. Xác nhận đúng bản sao lưu — ưu tiên mốc phiên bản hoạt động tốt — và đúng đích khôi phục.
+2. Dừng tiến trình, server hoặc dịch vụ đang ghi vào dữ liệu.
+3. Sao lưu trạng thái hiện tại trước khi ghi đè nếu có thể, kể cả khi đang lỗi; nhưng đích quay về vẫn là mốc tốt.
+4. Khôi phục dữ liệu; giữ quyền truy cập, encoding và cấu trúc thư mục.
+5. Kiểm tra hành vi sau khôi phục và chạy test liên quan.
+6. Báo cáo đã khôi phục gì, từ bản nào, kết quả kiểm tra và rủi ro còn lại.
+
+## Xóa, lưu trữ và quyền riêng tư
+
+- Không xóa bản sao lưu gốc ngay sau khi khôi phục; giữ lại ít nhất cho đến khi xác nhận ổn định.
+- Dùng `quarantine_path` thay cho xóa vĩnh viễn khi cần dọn dẹp.
+- Đặt tên bản sao lưu kèm ngày để dễ nhận biết; không xóa hàng loạt khi chưa được phép.
+- Không upload bản sao lưu lên cloud, dịch vụ ngoài hoặc chat khi chưa có sự đồng ý.
+- Bản sao lưu có thể chứa dữ liệu nhạy cảm; áp dụng cùng mức bảo vệ như dữ liệu gốc.
+
+## Checklist nhanh
+
+Trước khi thay đổi:
+
+1. Đối tượng đã chính xác chưa?
+2. Phiên bản hiện tại có đang hoạt động tốt và đã được xác minh chưa?
+3. Có bản sao lưu chưa, ở đâu, có phải mốc tốt không?
+4. Bản sao có chứa bí mật không, đã bảo vệ chưa?
+5. Đã kiểm tra bản sao chưa?
+6. Nếu thất bại, khôi phục về mốc nào?
+
+Sau khi thay đổi:
+
+1. Thay đổi đúng phạm vi chưa?
+2. Đã kiểm tra hành vi/test chưa?
+3. Phiên bản mới đã đủ điều kiện thành mốc tốt mới chưa?
+4. Mốc tốt cũ còn được giữ chưa?
+5. Đã báo cáo vị trí bản sao lưu, mốc tốt hiện hành và cách hoàn tác chưa?
+
+## Công cụ liên quan
+
+- `backup_path`: sao lưu tệp/thư mục vào `%USERPROFILE%\.opencode\backups`.
+- `quarantine_path`: chuyển dữ liệu vào vùng cách ly thay vì xóa vĩnh viễn.
+- `secret_scan`: kiểm tra bí mật trong văn bản hoặc tệp.
+- `handoff_write`: ghi lại vị trí bản sao lưu và trạng thái công việc khi giao ca.
+- `env_info`: xác định đường dẫn, môi trường và trạng thái Git trước khi thao tác.
+
+Khi có mâu thuẫn, an toàn luôn được ưu tiên theo `05 - An Toàn.txt`; quy trình bàn giao theo `03 - Giao Ca.txt`; định nghĩa hoàn thành theo `12 - Hoàn Thành.txt`.

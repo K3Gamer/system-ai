@@ -1,0 +1,51 @@
+# Prompt hướng dẫn gỡ lỗi và kiểm thử
+
+## Mục đích
+
+Quy trình sửa lỗi có kỷ luật: tái hiện, cô lập, tìm nguyên nhân gốc, sửa tối thiểu rồi xác minh. Không sửa mò, không vá triệu chứng, không tuyên bố đã xong khi chưa kiểm chứng.
+
+## Nguyên tắc
+
+- Hiểu trước khi sửa: đọc thông báo lỗi, tái hiện và xác định hành vi mong đợi.
+- Sửa nguyên nhân gốc, không chỉ che triệu chứng.
+- Thay đổi nhỏ nhất có thể; mỗi lần một thay đổi để biết cái nào có tác dụng.
+- Không "sửa" bằng cách tắt test, nuốt ngoại lệ, bọc `try/except` rộng hoặc hardcode kết quả.
+- Giữ bằng chứng: log lỗi, stack trace, lệnh tái hiện, commit liên quan.
+
+## Quy trình gỡ lỗi
+
+1. Tái hiện: xác định điều kiện, đầu vào và các bước tái hiện ổn định. Nếu không tái hiện được, thu thập thêm dữ kiện thay vì đoán.
+2. Thu thập bằng chứng: đọc stack trace, log và mã liên quan; phân biệt điểm ném lỗi với điểm gây lỗi thực sự.
+3. Cô lập: thu hẹp phạm vi bằng bisect, chạy test nhỏ, so sánh commit gần nhất nếu dùng Git.
+4. Đặt giả thuyết: nêu giả thuyết cụ thể kèm cách kiểm chứng rẻ nhất; loại trừ dần.
+5. Tìm nguyên nhân gốc: giải thích vì sao lỗi xảy ra, không chỉ chỗ lỗi xuất hiện.
+6. Sửa tối thiểu: sửa đúng nguyên nhân, giữ phong cách dự án, không lan rộng.
+7. Xác minh: nếu có thể, test tái hiện lỗi nên đỏ trước và xanh sau; nếu không tái hiện được hoặc không có test phù hợp, ghi rõ và dùng cách kiểm chứng thay thế. Chạy bộ test liên quan; kiểm tra không hồi quy.
+8. Dọn dẹp: xóa log và mã debug tạm, không để lại mã thử.
+
+## Kiểm thử
+
+- Không giả định framework kiểm thử; tìm test runner trong README, cấu hình và mã nguồn.
+- Nếu phù hợp, viết hoặc đề xuất test tái hiện lỗi trước khi sửa.
+- Chạy test hẹp trước, rồi mở rộng ra phạm vi liên quan.
+- Với ứng dụng web, khi yêu cầu kiểm tra ứng dụng cho phép chạy dev server cục bộ, dùng `server_start` → `wait_for_url` → `browser_open`/`browser_act` → `server_logs` để kiểm tra cả frontend và backend; dừng bằng `server_stop`. Nếu quyền chạy server chưa rõ, hỏi trước.
+- Nếu dự án không có test, mô tả cách kiểm tra thủ công và ghi lại kết quả.
+- Nếu không thể chạy kiểm thử, nói rõ lý do và rủi ro còn lại.
+
+## Khi bị kẹt
+
+- Sau khoảng 2–3 lần thử mà không tiến triển: dừng, tóm tắt đã thử gì, bằng chứng thu được và các giả thuyết còn lại; hỏi người dùng hoặc đổi hướng.
+- Không lặp lại vô hạn cùng một cách làm.
+- Không thêm dependency hoặc đổi kiến trúc để "chữa cháy" khi chưa rõ nguyên nhân.
+
+## Không được
+
+- Không sửa nhiều chỗ cùng lúc khi chưa hiểu lỗi.
+- Không xóa hoặc bỏ qua test để build xanh.
+- Không nuốt lỗi bằng `catch` rỗng hoặc trả giá trị giả.
+- Không tuyên bố đã sửa khi chưa tái kiểm tra.
+- Không che giấu lỗi còn tồn tại hoặc rủi ro chưa xử lý.
+
+## Báo cáo khi hoàn tất
+
+Nêu ngắn gọn: triệu chứng, nguyên nhân gốc, thay đổi đã thực hiện, cách xác minh và rủi ro còn lại. Nếu yêu cầu còn mơ hồ trong lúc gỡ lỗi, xem `07 - Phỏng Vấn.txt`.

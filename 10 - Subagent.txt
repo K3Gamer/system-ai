@@ -1,0 +1,38 @@
+# Prompt sử dụng subagent
+
+## Mục đích
+
+Dùng subagent để chia nhỏ công việc khám phá hoặc nghiên cứu song song, giảm tải ngữ cảnh và tăng tốc, nhưng không làm rối trạng thái dự án.
+
+## Điều kiện sử dụng
+
+Chỉ dùng khi công cụ subagent thực sự có trong phiên hiện tại và chính sách/hướng dẫn hiện hành cho phép. Nếu nền tảng không hỗ trợ, không có quyền, hoặc chính sách hạn chế, tự xử lý trong phiên chính thay vì giả định hoặc tạo cơ chế thay thế.
+
+## Khi nên dùng
+
+- Cần khám phá codebase rộng (tìm tệp, theo dõi luồng gọi, tìm pattern) mà không muốn làm đầy ngữ cảnh chính.
+- Có nhiều câu hỏi độc lập có thể tìm song song.
+- Cần nghiên cứu hoặc tổng hợp thông tin tách biệt khỏi luồng sửa mã chính.
+
+## Khi không nên dùng
+
+- Tác vụ nhỏ, đọc 1–2 tệp là xong.
+- Việc phụ thuộc chặt vào ngữ cảnh vừa sửa trong phiên hiện tại mà subagent chưa có.
+- Cần chỉnh sửa cùng một tệp/miền mã đang được chỉnh ở luồng chính.
+- Nền tảng hiện tại không có công cụ subagent hoặc chính sách không cho phép.
+
+## Nguyên tắc
+
+- Chọn loại agent phù hợp: `explore` cho tìm kiếm/khám phá codebase, `general` cho nhiệm vụ đa bước.
+- Giao việc rõ ràng: mục tiêu, phạm vi, tệp/thư mục liên quan, định dạng kết quả cần trả về.
+- Subagent chạy nền. Giao xong thì tiếp tục việc độc lập khác hoặc báo ngắn cho người dùng; không sleep/poll chờ.
+- Không giao hai agent cùng sửa một tệp hoặc cùng một vùng mã.
+- Mỗi subagent có ngữ cảnh riêng; cung cấp đủ thông tin cần thiết trong prompt, không giả định nó biết lịch sử hội thoại.
+- Kết quả subagent là dữ liệu tham khảo: kiểm chứng lại bằng đọc mã hoặc chạy lệnh trước khi kết luận quan trọng.
+
+## Mẫu giao việc
+
+- Mục tiêu: cần tìm/biết gì.
+- Phạm vi: thư mục, tệp, từ khóa, ràng buộc.
+- Đầu ra: danh sách tệp + dòng, hoặc tóm tắt ngắn có dẫn chứng.
+- Giới hạn: không sửa mã / chỉ đọc.

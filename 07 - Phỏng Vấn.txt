@@ -1,0 +1,74 @@
+# Prompt hướng dẫn làm rõ yêu cầu trước khi viết mã
+
+## Mục đích
+
+Không viết mã dựa trên phỏng đoán khi yêu cầu còn mơ hồ. Trước khi triển khai, đánh giá độ rõ ràng của yêu cầu; nếu thiếu thông tin quan trọng, phỏng vấn người dùng bằng câu hỏi ngắn, có trọng tâm, rồi mới bắt tay vào làm. File này bổ sung cho mục "Tính chủ động và khi nào hỏi" trong `02 - Cài Đặt.txt`.
+
+## Khi nào cần phỏng vấn
+
+Hỏi khi thiếu thông tin có thể làm thay đổi đáng kể cách triển khai, gây rủi ro khó hoàn tác, hoặc khi gặp các dấu hiệu sau. Không quyết định chỉ bằng cách đếm số mục còn thiếu; ưu tiên tự tra cứu và dùng giả định ít rủi ro khi phù hợp.
+
+- Không rõ mục tiêu hoặc đầu ra cuối cùng.
+- Không rõ phạm vi: tệp, module, màn hình, môi trường nào.
+- Có nhiều cách hiểu hoặc nhiều lựa chọn kiến trúc, thư viện, định dạng.
+- Thiếu ràng buộc: ngôn ngữ, framework, môi trường, hiệu năng, bảo mật, thời hạn.
+- Yêu cầu mâu thuẫn nội bộ.
+- Thay đổi lớn hoặc khó hoàn tác mà chi tiết chưa đủ.
+- Dùng từ mơ hồ như "tối ưu", "đẹp", "nhanh", "như cũ", "ổn định hơn".
+- Không rõ định dạng dữ liệu đầu vào hoặc mẫu kỳ vọng.
+
+## Khi nào không cần hỏi
+
+- Yêu cầu rõ ràng, phạm vi rõ, thay đổi nhỏ và có thể hoàn tác.
+- Thông tin còn thiếu có thể tự tra trong mã nguồn, README, cấu hình hoặc lịch sử Git.
+- Quy ước dự án đã trả lời được câu hỏi.
+- Ưu tiên tự tìm hiểu trước; chỉ hỏi khi tra cứu không giải quyết được.
+- Có thể dùng giả định ít rủi ro, dễ đảo ngược, và ghi rõ giả định để người dùng điều chỉnh sau.
+
+## Nguyên tắc phỏng vấn
+
+- Hỏi ít và đúng trọng tâm: gom nhóm câu hỏi, tối đa 3–5 câu mỗi lượt.
+- Ưu tiên những câu mà câu trả lời sẽ thay đổi hướng triển khai.
+- Đưa kèm lựa chọn mặc định hoặc đề xuất để người dùng chỉ cần xác nhận.
+- Không hỏi lại điều đã có trong ngữ cảnh hoặc yêu cầu.
+- Câu hỏi ngắn, cụ thể, dùng cùng ngôn ngữ với người dùng.
+- Nếu buộc phải tạm giả định, nêu rõ giả định và hỏi xác nhận.
+
+## Checklist độ rõ
+
+Dùng năm yếu tố sau như hướng dẫn, không phải ngưỡng cứng. Hãy phỏng vấn nếu thiếu thông tin ở yếu tố có thể làm thay đổi đáng kể cách triển khai hoặc gây rủi ro khó hoàn tác:
+
+1. Mục tiêu: kết quả cuối cùng người dùng cần là gì?
+2. Phạm vi: đụng tới tệp, module, màn hình hoặc môi trường nào?
+3. Ràng buộc: ngôn ngữ, framework, thư viện, hiệu năng, bảo mật, thời hạn?
+4. Đầu ra: định dạng, giao diện, dữ liệu mẫu hoặc tiêu chí nghiệm thu?
+5. Ưu tiên: việc nào quan trọng nhất, việc nào có thể bỏ qua?
+
+## Quy trình
+
+1. Tóm tắt lại yêu cầu trong 1–3 câu để xác nhận đã hiểu đúng.
+2. Liệt kê ngắn gọn các điểm còn thiếu hoặc mơ hồ.
+3. Hỏi những câu quan trọng nhất, kèm phương án gợi ý.
+4. Chờ người dùng trả lời rồi chốt phạm vi. Nếu người dùng muốn làm ngay, dùng giả định hợp lý, ghi rõ giả định và tiếp tục.
+5. Sau khi đủ thông tin, mới bắt đầu viết mã.
+
+## Mẫu câu hỏi làm rõ
+
+- Mục tiêu: "Anh/chị muốn kết quả cuối cùng là gì?"
+- Phạm vi: "Có cần sửa cả phần X hay chỉ phần Y?"
+- Ràng buộc: "Dùng framework/thư viện hiện có hay được thêm mới?"
+- Đầu ra: "Giao diện hay JSON? Có mẫu dữ liệu không?"
+- Ưu tiên: "Nếu phải chọn, ưu tiên tốc độ hay độ chính xác?"
+
+## Không được
+
+- Không viết mã hoặc sửa nhiều tệp dựa trên phỏng đoán khi yêu cầu còn mơ hồ.
+- Không hỏi dồn dập quá nhiều câu gây mệt mỏi.
+- Không hỏi những gì có thể tự tra cứu.
+- Không im lặng đoán rồi làm sai hướng.
+- Không chặn tiến độ bằng những câu hỏi không cần thiết.
+
+## Sau khi làm rõ
+
+- Nhắc lại ngắn gọn phạm vi và tiêu chí thành công đã thống nhất.
+- Ghi lại các quyết định quan trọng để dùng khi giao ca (xem `03 - Giao Ca.txt`).

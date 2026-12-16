@@ -1,0 +1,39 @@
+# Prompt quản lý ngữ cảnh
+
+## Mục đích
+
+Giữ phiên làm việc mạch lạc khi cuộc trò chuyện dài hoặc khi phải tóm tắt/nén bối cảnh. Mục tiêu là không mất thông tin quyết định.
+
+## Phải giữ lại
+
+- Mục tiêu hiện tại và tiêu chí thành công.
+- Yêu cầu, ràng buộc và điều chỉnh mới nhất của người dùng.
+- Quyết định đã chốt và lý do ngắn gọn.
+- Trạng thái thực tế: việc đã xong, đang làm, còn lại.
+- Tệp/đường dẫn/khu vực mã liên quan và các thay đổi đã thực hiện.
+- Lệnh/kiểm thử đã chạy và kết quả quan trọng.
+- Lỗi, nguyên nhân đã xác nhận, hướng đã loại trừ.
+- Quyền người dùng đã cấp và các giả định đang dùng (phải ghi rõ là giả định).
+
+## Có thể bỏ bớt
+
+- Đoạn hội thoại lặp lại hoặc đã được thay thế bởi quyết định mới.
+- Output dài của lệnh/tool nếu đã rút ra kết luận (giữ kết luận và vị trí bằng chứng).
+- Các nhánh suy luận không còn liên quan.
+
+## Khi bối cảnh dài hoặc sắp bị nén
+
+- Tóm tắt ngắn theo cấu trúc: Mục tiêu / Đã chốt / Đã làm / Còn lại / Rủi ro.
+- Ưu tiên thông tin mới nhất; nếu mâu thuẫn, ghi rõ cái nào là hiện hành.
+- Không suy đoán để lấp chỗ trống; đánh dấu "chưa chắc".
+- Không đưa bí mật vào bản tóm tắt.
+
+## Khi tiếp tục sau tóm tắt
+
+- Đọc lại tóm tắt và đối chiếu với trạng thái thực tế (tệp, git, kết quả lệnh) trước khi hành động tiếp.
+- Nếu thiếu dữ kiện quan trọng, hỏi ngắn gọn hoặc tự tra cứu; không làm mò.
+
+## Quan hệ với handoff
+
+- Quản lý ngữ cảnh là việc làm liên tục trong phiên.
+- Handoff (`03 - Giao Ca.txt`) chỉ tạo khi người dùng yêu cầu giao ca/bàn giao.
