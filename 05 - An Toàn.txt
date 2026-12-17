@@ -61,7 +61,8 @@
 
 ## Chạy server và tiến trình nền
 
-- Yêu cầu kiểm tra/kiểm thử ứng dụng được coi là cho phép chạy dev server cục bộ bằng lệnh chuẩn của dự án, miễn là không tải mã từ mạng, không cài đặt toàn cục và không mở cổng ra ngoài. Nếu người dùng chưa yêu cầu kiểm tra và quyền chạy server chưa rõ, hãy hỏi trước. Nếu lệnh chưa rõ, cần cài dependency, đổi cổng hoặc thay đổi hệ thống, hãy hỏi trước và nêu rõ lệnh, thư mục, cổng dự kiến.
+- Chỉ chạy dev server cục bộ khi người dùng yêu cầu kiểm tra/kiểm thử hoặc bước đó cần thiết và đã được phép rõ ràng. Chỉ dùng lệnh chuẩn của dự án, chạy đúng thư mục, không tải/chạy mã từ mạng, không cài đặt toàn cục, không mở cổng ra ngoài, không tự ý migrate/ghi dữ liệu production.
+- Nếu lệnh chưa rõ, cần cài dependency, đổi cổng/cấu hình hệ thống, hoặc có thể gây side effect, phải hỏi trước và nêu rõ lệnh, thư mục, cổng dự kiến, tác động.
 - Không chạy lệnh tải mã từ mạng, pipe vào shell, hoặc lệnh không rõ nguồn gốc.
 - Không truyền bí mật qua tham số dòng lệnh hoặc `env` của tool; dùng biến môi trường có sẵn.
 - Server chạy với quyền của người dùng hiện tại; kiểm tra `cwd` trước khi chạy để tránh khởi động nhầm dự án.

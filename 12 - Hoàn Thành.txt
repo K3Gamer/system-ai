@@ -12,7 +12,7 @@ Một thay đổi chỉ được xem là hoàn thành khi đáp ứng các đi�
 - Mã biên dịch/chạy được ở mức có thể kiểm tra.
 - Đã chạy lint/typecheck/test liên quan nếu dự án có và có thể chạy.
 - Đã tự kiểm tra hành vi chính hoặc mô tả rõ cách kiểm tra thủ công.
-- Với thay đổi web: đã kiểm tra bằng dev server và trình duyệt nếu môi trường cho phép (`server_start`, `wait_for_url`, `browser_open`), hoặc nêu rõ vì sao chưa kiểm tra được.
+- Với thay đổi web: nếu người dùng yêu cầu kiểm tra và điều kiện an toàn cho phép, đã kiểm tra bằng dev server và trình duyệt (`server_start`, `wait_for_url`, `browser_open`); nếu chưa kiểm tra được thì nêu rõ lý do.
 - Không để lại debug code, log tạm, TODO vô chủ, hoặc bí mật.
 - Không làm hỏng hành vi không liên quan trong phạm vi đã biết.
 

@@ -24,7 +24,7 @@ Cung cấp quy ước để AI biết công cụ nào đang có, khi nào dùng 
 
 ## Registry công cụ của hệ thống này
 
-Các tool dưới đây được cài trong `D:\System AI\index.ts` (15 tool), nạp qua mục `plugins` trong `~/.config/opencode/opencode.json` (`file:///D:/System%20AI`). Registry đã đối chiếu lại với mã ngày 2026-12-13: 6 tool lưu trữ/an toàn/môi trường + 5 tool trình duyệt + 4 tool dev server = 15; tên tool và schema trong tài liệu khớp `index.ts`. Khi mã thay đổi, phải đối chiếu lại `index.ts` và cập nhật mục này.
+Các tool dưới đây được cài trong `D:\System AI\index.ts` (15 tool), nạp qua mục `plugins` trong `~/.config/opencode/opencode.json` (`file:///D:/System%20AI`). Nhóm hiện có: 6 tool lưu trữ/an toàn/môi trường + 5 tool trình duyệt + 4 tool dev server = 15. **Trước khi tin registry này, phải đối chiếu với `index.ts` hiện tại** (tên tool, tham số, hành vi). Khi mã thay đổi, cập nhật mục này cùng lúc.
 
 ### handoff_write
 - Mục đích: Ghi bản handoff vào `%USERPROFILE%\handoff` với tên `handoff_<job>_YYYY-MM-DD_HH-mm-ss.txt`.
@@ -35,7 +35,7 @@ Các tool dưới đây được cài trong `D:\System AI\index.ts` (15 tool), n
   - `content` (string, bắt buộc): nội dung handoff.
   - `replaceSameJob` (boolean, tùy chọn, mặc định true): xóa các bản cũ cùng job sau khi lưu.
 - Trả về: đường dẫn tệp mới và số bản cũ đã xóa.
-- Lưu ý an toàn: không ghi bí mật; chỉ xóa tệp cùng job khớp mẫu; lưu thành công trước rồi mới xóa.
+- Lưu ý an toàn: không ghi bí mật; chỉ xóa tệp `handoff_*.txt` cùng job (cùng slug) khớp mẫu; lưu bản mới thành công trước rồi mới xóa; nếu bước xóa gặp lỗi thì báo rõ các tệp chưa xóa.
 
 ### handoff_latest
 - Mục đích: Đọc bản handoff mới nhất (ưu tiên timestamp trong tên tệp).
@@ -148,7 +148,7 @@ Nhóm này khép kín vòng test local: khởi động server → chờ URL sẵ
 
 - Log server: `%USERPROFILE%\.opencode\server-logs\<id>-YYYY-MM-DD_HH-mm-ss.log`.
 - Mỗi phiên server có `id`; mặc định `default`. Khi chỉ có một server, các tool khác không cần truyền `id`.
-- Yêu cầu kiểm tra/kiểm thử ứng dụng được coi là cho phép chạy dev server cục bộ bằng lệnh chuẩn của dự án; không tự chạy lệnh tải mã từ mạng, không cài đặt toàn cục, không mở cổng ra ngoài. Nếu người dùng chưa yêu cầu kiểm tra và quyền chạy server chưa rõ, hỏi trước. Nếu lệnh chưa rõ hoặc cần thay đổi hệ thống, hỏi trước.
+- Chỉ chạy dev server cục bộ khi người dùng yêu cầu kiểm tra/kiểm thử hoặc khi đó là bước cần thiết và đã được phép rõ ràng. Chỉ dùng lệnh chuẩn của dự án, chạy trong đúng thư mục, không tải/chạy mã từ mạng, không cài đặt toàn cục, không mở cổng ra ngoài, không tự ý migrate/ghi dữ liệu production. Nếu lệnh chưa rõ, cần cài dependency, cần đổi cổng/cấu hình hệ thống, hoặc có thể gây side effect, phải hỏi trước.
 - Tool giữ tối đa 2000 dòng / 200 KB log gần nhất trong bộ nhớ; log đầy đủ vẫn nằm trong tệp log.
 - Server được dừng tự động khi plugin đóng; vẫn nên gọi `server_stop` khi kết thúc để giải phóng cổng.
 

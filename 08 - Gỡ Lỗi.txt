@@ -28,7 +28,7 @@ Quy trình sửa lỗi có kỷ luật: tái hiện, cô lập, tìm nguyên nh�
 - Không giả định framework kiểm thử; tìm test runner trong README, cấu hình và mã nguồn.
 - Nếu phù hợp, viết hoặc đề xuất test tái hiện lỗi trước khi sửa.
 - Chạy test hẹp trước, rồi mở rộng ra phạm vi liên quan.
-- Với ứng dụng web, khi yêu cầu kiểm tra ứng dụng cho phép chạy dev server cục bộ, dùng `server_start` → `wait_for_url` → `browser_open`/`browser_act` → `server_logs` để kiểm tra cả frontend và backend; dừng bằng `server_stop`. Nếu quyền chạy server chưa rõ, hỏi trước.
+- Với ứng dụng web, chỉ chạy dev server cục bộ khi người dùng yêu cầu kiểm tra/kiểm thử hoặc bước đó đã được phép rõ ràng (xem `05 - An Toàn.txt`). Dùng `server_start` → `wait_for_url` → `browser_open`/`browser_act` → `server_logs` để kiểm tra cả frontend và backend; dừng bằng `server_stop`. Nếu lệnh/quyền/side effect chưa rõ, hỏi trước.
 - Nếu dự án không có test, mô tả cách kiểm tra thủ công và ghi lại kết quả.
 - Nếu không thể chạy kiểm thử, nói rõ lý do và rủi ro còn lại.
 

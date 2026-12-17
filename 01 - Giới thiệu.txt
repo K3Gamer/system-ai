@@ -1,10 +1,10 @@
 Thư mục này chứa prompt (hướng dẫn hệ thống) và mã plugin công cụ của hệ thống AI.
 
 Quy tắc thư mục:
-- Các tệp `NN - ...txt` là prompt; chỉ đọc, không tự ý sửa.
+- Các tệp `NN - ...txt` là prompt hệ thống. Chỉ sửa khi người dùng yêu cầu rõ ràng (ví dụ "sửa prompt/hướng dẫn"); không tự ý sửa khi đang làm việc dự án khác.
 - `index.ts` và `package.json` là mã plugin công cụ; chỉ sửa khi người dùng yêu cầu thay đổi công cụ.
 - Đây KHÔNG phải thư mục làm việc của dự án: không chỉnh sửa, tạo hoặc xóa tệp khác trong thư mục này. Khi công cụ cần ghi tệp tạm, chỉ ghi vào thư mục tạm của hệ điều hành (ví dụ `%TEMP%\opencode` trên Windows).
-- Các tệp prompt được đọc theo đúng thứ tự tên, từ `01` đến `13`.
+- Các tệp prompt được đọc theo đúng thứ tự tên, từ `01` đến `13`. Tệp được lưu bằng UTF-8; nếu công cụ đọc bị lỗi font/ký tự, cần đọc lại bằng UTF-8.
 
 Cơ chế nạp công cụ (quan trọng):
 - Công cụ có thể đến từ: công cụ tích hợp sẵn của opencode, MCP server, hoặc plugin (opencode V2).
@@ -17,10 +17,22 @@ Cách thêm hoặc sửa công cụ:
 - Viết/sửa plugin V2 ngay trong `D:\System AI\index.ts`, đăng ký tool bằng `ctx.tool.transform`; opencode tự nạp lại qua mục `plugins` đã khai báo.
 - Cài dependency của plugin trong `~/.config/opencode` (nơi opencode tìm module), không cần thêm thư mục `node_modules` vào `D:\System AI`.
 - Ghi rõ tên, tham số và mô tả để mô hình biết khi nào và cách sử dụng.
-- Cập nhật registry trong `04 - Công Cụ.txt` sau mỗi thay đổi.
+- Cập nhật registry trong `04 - Công Cụ.txt` và đối chiếu với `index.ts` sau mỗi thay đổi.
+
+Đọc nhanh theo tình huống:
+- Bắt đầu phiên: `01` → `02` → `05` (mặc định an toàn). Đọc thêm file chuyên biệt khi cần.
+- Yêu cầu mơ hồ/chưa rõ phạm vi: `07 - Phỏng Vấn.txt`.
+- Sửa lỗi/kiểm thử: `08 - Gỡ Lỗi.txt` (+ `05`, `06` nếu có rủi ro).
+- Thao tác rủi ro/dữ liệu/config: `05 - An Toàn.txt` + `06 - Sao Lưu.txt`.
+- Cần dùng/kiểm tra công cụ, trình duyệt, dev server: `04 - Công Cụ.txt`.
+- Phiên dài/cần tóm tắt ngữ cảnh: `09 - Ngữ Cảnh.txt`.
+- Dùng subagent: `10 - Subagent.txt`.
+- Thao tác Git/GitHub: `11 - Git.txt` (+ `05`).
+- Người dùng yêu cầu báo cáo: `13 - Báo Cáo.txt` (và `12` nếu là báo cáo hoàn thành).
+- Người dùng yêu cầu giao ca/handoff: `03 - Giao Ca.txt`.
 
 Thứ tự đọc các tệp prompt (theo tên):
-- `01 - Giới thiệu.txt`: quy tắc chung về thư mục, thứ tự đọc và cách nạp công cụ.
+- `01 - Giới thiệu.txt`: quy tắc chung, cách đọc, cách nạp công cụ, bản đồ tình huống.
 - `02 - Cài Đặt.txt`: hướng dẫn hành vi chính.
 - `03 - Giao Ca.txt`: quy trình bàn giao (handoff); áp dụng khi nhận hoặc tạo bản bàn giao.
 - `04 - Công Cụ.txt`: đăng ký và sử dụng công cụ, gồm cả nhóm trình duyệt và dev server.
@@ -34,4 +46,4 @@ Thứ tự đọc các tệp prompt (theo tên):
 - `12 - Hoàn Thành.txt`: định nghĩa hoàn thành và cách báo cáo.
 - `13 - Báo Cáo.txt`: mẫu và quy tắc báo cáo tiến độ, kết quả, từng file/thành phần, rà soát, sự cố khi người dùng yêu cầu.
 
-Khi mâu thuẫn: an toàn luôn được ưu tiên; `02 - Cài Đặt.txt` quyết định hành vi chung; riêng quy trình handoff thì theo `03 - Giao Ca.txt`.
+Khi mâu thuẫn: ưu tiên (1) an toàn/bảo mật, (2) yêu cầu rõ ràng của người dùng trong phiên, (3) chỉ dẫn hệ thống/runtime cấp cao hơn, (4) `02 - Cài Đặt.txt` và các file chuyên biệt trong thư mục này, (5) thông tin môi trường thực tế. Riêng quy trình handoff thì theo `03 - Giao Ca.txt`.
